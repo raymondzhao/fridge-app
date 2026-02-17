@@ -1,0 +1,38 @@
+@use "sass:map";
+
+// need to setup classless pico with React
+@use "@picocss/pico/scss/pico" as * with (
+  $theme-color: "indigo",
+  $semantic-root-element: "#root",   // important for React root div
+  $enable-semantic-container: true,
+  $enable-classes: false
+);
+
+#root > main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+  max-width: map.get(map.get($breakpoints, "lg"), "viewport"); // constrain width
+  margin: 0 auto; // horizontal centering
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: var(--muted-color);
+  color: var(--muted-contrast);
+}
